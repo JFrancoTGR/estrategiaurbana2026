@@ -7,6 +7,8 @@ import {
   serializeStructuredData,
 } from '../../lib/seo/structured-data';
 
+import type { SchemaNode } from '../../lib/seo/structured-data';
+
 interface Props {
   title: string;
   description: string;
@@ -16,6 +18,9 @@ interface Props {
 
   ogImage?: string;
   ogImageAlt?: string;
+
+  schemaNodes?: SchemaNode[];
+  schemaMainEntityId?: string;
 }
 
 const {
@@ -27,6 +32,9 @@ const {
 
   ogImage = SEO_CONFIG.defaultImage.path,
   ogImageAlt = SEO_CONFIG.defaultImage.alt,
+
+  schemaNodes = [],
+  schemaMainEntityId,
 } = Astro.props;
 
 /*
@@ -65,12 +73,16 @@ const robots = isProduction
 
 const structuredData = isProduction
   ? serializeStructuredData(
-      buildStructuredData({
-        pathname: normalizedPath,
-        canonicalUrl,
-        title,
-        description,
-      }),
+      buildStructuredData(
+        {
+          pathname: normalizedPath,
+          canonicalUrl,
+          title,
+          description,
+          mainEntityId: schemaMainEntityId,
+        },
+        schemaNodes,
+      ),
     )
   : null;
 ---

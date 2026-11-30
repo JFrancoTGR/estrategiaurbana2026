@@ -15,6 +15,8 @@ import '../styles/alerts.css';
 
 import Footer from '../components/global/Footer.astro';
 
+import type { SchemaNode } from '../lib/seo/structured-data';
+
 import SEOHead from '../components/seo/SEOHead.astro';
 import { SEO_CONFIG } from '../config/seo';
 
@@ -33,6 +35,10 @@ interface Props {
   headerTheme?: 'overlay' | 'light';
 
   initialReveal?: boolean;
+
+  schemaNodes?: SchemaNode[];
+
+  schemaMainEntityId?: string;
 }
 
 const {
@@ -47,6 +53,9 @@ const {
 
   headerTheme = 'overlay',
   initialReveal = false,
+
+  schemaNodes = [],
+  schemaMainEntityId,
 } = Astro.props;
 
 const pageFade = {
@@ -91,6 +100,8 @@ const pageTransition = {
       ogDescription={ogDescription}
       ogImage={ogImage}
       ogImageAlt={ogImageAlt}
+      schemaNodes={schemaNodes}
+      schemaMainEntityId={schemaMainEntityId}
     />
 
     <!-- Favicon -->

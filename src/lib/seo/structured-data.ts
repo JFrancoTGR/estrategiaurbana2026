@@ -8,6 +8,7 @@ interface PageSchemaInput {
   canonicalUrl: string;
   title: string;
   description: string;
+  mainEntityId?: string;
 }
 
 /*
@@ -84,7 +85,10 @@ export function buildWebsiteSchema(): SchemaNode {
  */
 
 export function buildWebPageSchema(input: PageSchemaInput): SchemaNode {
-  const { pathname, canonicalUrl, title, description } = input;
+  const { pathname, canonicalUrl, title, description, mainEntityId } = input;
+
+  const resolvedMainEntityId =
+    mainEntityId ?? (pathname === '/' ? SCHEMA_IDS.organization : undefined);
 
   const lastmod = getPageLastmod(pathname);
 
@@ -114,10 +118,10 @@ export function buildWebPageSchema(input: PageSchemaInput): SchemaNode {
 
     ...(lastmod ? { dateModified: lastmod } : {}),
 
-    ...(pathname === '/'
+    ...(resolvedMainEntityId
       ? {
           mainEntity: {
-            '@id': SCHEMA_IDS.organization,
+            '@id': resolvedMainEntityId,
           },
         }
       : {}),

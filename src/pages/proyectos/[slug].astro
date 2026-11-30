@@ -5,6 +5,11 @@ import { getCollection, getEntry } from 'astro:content';
 
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
+import {
+  buildProjectSchema,
+  getProjectSchemaId,
+} from '../../lib/seo/project-schema';
+
 import ProjectHero from '../../components/sections/ProjectHero.astro';
 import ProjectSubnav from '../../components/sections/ProjectSubnav.astro';
 
@@ -116,14 +121,22 @@ const projectLocationMap =
         zoom: detailMap.zoom,
       }
     : null;
+
+const projectOgImage = `/seo/${project.id}.jpg`;
+
+const projectSchema = buildProjectSchema(project, projectOgImage);
+
+const projectSchemaId = getProjectSchemaId(project.id);
 ---
 
 <BaseLayout
   title={seo.title}
   description={seo.description}
-  ogImage={`/seo/${project.id}.jpg`}
+  ogImage={projectOgImage}
   ogImageAlt={`${project.data.name} | Estrategia Urbana`}
   headerTheme='overlay'
+  schemaNodes={[projectSchema]}
+  schemaMainEntityId={projectSchemaId}
 >
   <ProjectSubnav slot='fixed-ui' mode='fixed' navigation={projectNavigation} />
 
