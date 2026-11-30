@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 
 import { SEO_CONFIG } from '../config/seo';
+import { getPageLastmod } from '../config/seo-lastmod';
 
 export const prerender = true;
 
@@ -56,14 +57,18 @@ export const GET: APIRoute = async ({ site }) => {
   ].sort();
 
   /*
-   * Generar URLs absolutas.
+   * Generar URLs absolutas y fechas de modificación.
    */
   const urls = routes.map((route) => {
     const url = new URL(route, SEO_CONFIG.siteUrl).href;
+    const lastmod = getPageLastmod(route);
 
-    return `  <url>
-    <loc>${url}</loc>
-  </url>`;
+    return [
+      '  <url>',
+      `    <loc>${url}</loc>`,
+      ...(lastmod ? [`    <lastmod>${lastmod}</lastmod>`] : []),
+      '  </url>',
+    ].join('\n');
   });
 
   /*
