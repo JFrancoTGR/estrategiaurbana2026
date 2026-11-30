@@ -47,7 +47,7 @@ const navigation = [
     current: pathname === '/socios-estrategicos',
   },
   {
-    label: 'Terrenos',
+    label: '¿Tienes un terreno?',
     href: 'https://terrenos.estrategiaurbana.info/',
     external: true,
     active: false,
@@ -183,6 +183,20 @@ const navigation = [
   >
     <div class='page-shell mobile-navigation__inner'>
       <ul class='mobile-navigation__list'>
+        <li class='mobile-navigation__item'>
+          <a
+            href={withBase('/')}
+            class:list={[
+              'mobile-navigation__link',
+              {
+                active: pathname === '/',
+              },
+            ]}
+            aria-current={pathname === '/' ? 'page' : undefined}
+          >
+            Home
+          </a>
+        </li>
         {
           navigation.slice(0, 3).map((item) => (
             <li class='mobile-navigation__item'>
