@@ -2,6 +2,11 @@
 import { SEO_CONFIG } from '../../config/seo';
 import { withBase, withoutBase } from '../../utils/paths';
 
+import {
+  buildStructuredData,
+  serializeStructuredData,
+} from '../../lib/seo/structured-data';
+
 interface Props {
   title: string;
   description: string;
@@ -53,6 +58,21 @@ const ogImageUrl = new URL(
 const robots = isProduction
   ? SEO_CONFIG.robots.production
   : SEO_CONFIG.robots.staging;
+
+/*
+ * Datos estructurados de producción.
+ */
+
+const structuredData = isProduction
+  ? serializeStructuredData(
+      buildStructuredData({
+        pathname: normalizedPath,
+        canonicalUrl,
+        title,
+        description,
+      }),
+    )
+  : null;
 ---
 
 <!-- Primary SEO -->
@@ -105,3 +125,11 @@ const robots = isProduction
 <meta name='twitter:image' content={ogImageUrl} />
 
 <meta name='twitter:image:alt' content={ogImageAlt} />
+
+<!-- Structured Data / JSON-LD -->
+
+{
+  structuredData && (
+    <script is:inline type='application/ld+json' set:html={structuredData} />
+  )
+}

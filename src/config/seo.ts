@@ -3,6 +3,20 @@ export const SEO_CONFIG = {
 
   siteName: 'Estrategia Urbana',
 
+  organization: {
+    name: 'Estrategia Urbana',
+
+    description: 'Desarrollo inmobiliario con criterio.',
+
+    logo: '/media/brand/logo.svg',
+
+    sameAs: [
+      'https://www.facebook.com/EstrategiaUrbanaDesarrollos',
+      'https://www.instagram.com/estrategiaurbana/',
+      'https://mx.linkedin.com/company/estrategia-urbana',
+    ],
+  },
+
   language: 'es-MX',
 
   locale: 'es_MX',
