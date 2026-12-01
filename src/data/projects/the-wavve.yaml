@@ -193,38 +193,114 @@ detail:
   # =========================
   # FLOORPLANS
   # =========================
-  #
-  # Activar cuando tengamos las
-  # tipologías definitivas.
-  #
-  # Estructura de referencia:
-  #
-  # floorplans:
-  #   visible: true
-  #
-  #   index: '04 / Floorplans & Precios'
-  #
-  #   title:
-  #     lead: Tipologías, plantas
-  #     emphasis: y precios
-  #
-  #   items:
-  #     - name: PLACEHOLDER_TIPOLOGIA_01
-  #       variant: PLACEHOLDER_VARIANTE_01
-  #
-  #       image:
-  #         image: ../../assets/img/projects/the-wavve/tipology/1.webp
-  #         alt: PLACEHOLDER_ALT_TIPOLOGIA_01
-  #
-  #     - name: PLACEHOLDER_TIPOLOGIA_02
-  #       variant: PLACEHOLDER_VARIANTE_02
-  #
-  #       image:
-  #         image: ../../assets/img/projects/the-wavve/tipology/2.webp
-  #         alt: PLACEHOLDER_ALT_TIPOLOGIA_02
 
   floorplans:
-    visible: false
+    visible: true
+  
+    index: '04 / Floorplans'
+  
+    title:
+      lead: Tipologías
+      emphasis: y plantas
+  
+    items:
+      - name: TEAL
+        variant: Departamento
+  
+        image:
+          image: ../../assets/img/projects/the-wavve/tipology/1.webp
+          alt: Tipología Departamento
+
+      - name: AZURE GARDEN
+        variant: Departamento
+  
+        image:
+          image: ../../assets/img/projects/the-wavve/tipology/2.webp
+          alt: Tipología Departamento
+
+      - name: AZURE
+        variant: Departamento
+  
+        image:
+          image: ../../assets/img/projects/the-wavve/tipology/3.webp
+          alt: Tipología Departamento
+
+      - name: AZURE
+        variant: Departamento
+  
+        image:
+          image: ../../assets/img/projects/the-wavve/tipology/4.webp
+          alt: Tipología Departamento
+
+      - name: NAVY
+        variant: Departamento
+  
+        image:
+          image: ../../assets/img/projects/the-wavve/tipology/5.webp
+          alt: Tipología Departamento
+
+      - name: NAVY PH-01
+        variant: Penthouse
+  
+        image:
+          image: ../../assets/img/projects/the-wavve/tipology/6.webp
+          alt: Tipología Penthouse
+
+      - name: TEAL
+        variant: Departamento
+  
+        image:
+          image: ../../assets/img/projects/the-wavve/tipology/7.webp
+          alt: Tipología Departamento
+
+      - name: AZURE
+        variant: Departamento
+  
+        image:
+          image: ../../assets/img/projects/the-wavve/tipology/8.webp
+          alt: Tipología Departamento
+
+      - name: AZURE CORNER
+        variant: Departamento
+  
+        image:
+          image: ../../assets/img/projects/the-wavve/tipology/9.webp
+          alt: Tipología Departamento
+
+      - name: AZURE GARDEN
+        variant: Departamento
+  
+        image:
+          image: ../../assets/img/projects/the-wavve/tipology/10.webp
+          alt: Tipología Departamento
+
+      - name: AZURE LOCK OFF
+        variant: Departamento
+  
+        image:
+          image: ../../assets/img/projects/the-wavve/tipology/11.webp
+          alt: Tipología Departamento
+
+      - name: AZURE PH
+        variant: Penthouse
+  
+        image:
+          image: ../../assets/img/projects/the-wavve/tipology/12.webp
+          alt: Tipología Penthouse
+
+      - name: NAVY LOCK OFF
+        variant: Departamento
+  
+        image:
+          image: ../../assets/img/projects/the-wavve/tipology/13.webp
+          alt: Tipología Departamento
+
+      - name: NAVY PH
+        variant: Penthouse
+  
+        image:
+          image: ../../assets/img/projects/the-wavve/tipology/14.webp
+          alt: Tipología Penthouse
 
   # =========================
   # GALLERY
@@ -240,7 +316,7 @@ detail:
       emphasis: del proyecto
   
     note:
-      lead: RENDERS & AVANCES DE OBRA
+      lead: VISTAS & AVANCES DE OBRA
       action: CLICK PARA AMPLIAR
   
     items:
@@ -299,7 +375,7 @@ detail:
   collaborators:
     visible: true
 
-    index: '05 / Colaboradores'
+    index: '06 / Colaboradores'
 
     items:
       - image: ../../assets/img/projects/collaborators/kalinka.svg

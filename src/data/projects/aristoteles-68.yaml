@@ -8,8 +8,8 @@ location:
   label: Polanco, CDMX
 
   coordinates:
-    lat: 19.4359
-    lng: -99.1931
+    lat: 19.4298963
+    lng: -99.1940329
 
   map:
     home:

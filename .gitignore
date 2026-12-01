@@ -36,3 +36,5 @@ optimize-webp-preview-q88.cjs
 
 # Temporary WebP optimization output
 .webp-optimized-q88/
+# Temporary selective WebP optimization output
+.webp-optimized-q88-selective-*/

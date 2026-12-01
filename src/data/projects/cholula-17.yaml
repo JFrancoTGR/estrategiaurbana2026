@@ -8,8 +8,8 @@ location:
   label: Hipódromo, CDMX
 
   coordinates:
-    lat: 19.4078
-    lng: -99.175
+    lat: 19.4100758
+    lng: -99.1740785
 
   map:
     home:

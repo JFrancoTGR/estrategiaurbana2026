@@ -8,8 +8,8 @@ location:
   label: Nápoles, CDMX
 
   coordinates:
-    lat: 19.3851
-    lng: -99.1785
+    lat: 19.385740
+    lng: -99.178125
 
   map:
     home:

@@ -8,8 +8,8 @@ location:
   label: Polanco, CDMX
 
   coordinates:
-    lat: 19.4286
-    lng: -99.1878
+    lat: 19.4352917
+    lng: -99.2090849
 
   map:
     home:
@@ -36,10 +36,19 @@ delivered:
 
   gallery:
     - image: ../../assets/img/projects/garden-polanco/gallery/01.webp
-      alt: Vista exterior de Garden Polanco
+      alt: Detalle arquitectónico de Garden Polanco
 
     - image: ../../assets/img/projects/garden-polanco/gallery/02.webp
       alt: Detalle arquitectónico de Garden Polanco
 
     - image: ../../assets/img/projects/garden-polanco/gallery/03.webp
-      alt: Interior de Garden Polanco
+      alt: Detalle arquitectónico de Garden Polanco
+
+    - image: ../../assets/img/projects/garden-polanco/gallery/04.webp
+      alt: Detalle arquitectónico de Garden Polanco
+
+    - image: ../../assets/img/projects/garden-polanco/gallery/05.webp
+      alt: Detalle arquitectónico de Garden Polanco
+
+    - image: ../../assets/img/projects/garden-polanco/gallery/06.webp
+      alt: Detalle arquitectónico de Garden Polanco

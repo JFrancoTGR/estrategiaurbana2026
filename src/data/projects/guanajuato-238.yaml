@@ -8,8 +8,8 @@ location:
   label: Roma Norte, CDMX
 
   coordinates:
-    lat: 19.4165
-    lng: -99.1615
+    lat: 19.4157831
+    lng: -99.1653535
 
   map:
     home:
