@@ -218,11 +218,15 @@ const formatInitialValue = (stat: Stat) => {
     }
   }
 
-  @media (max-width: 480px) {
+  @media (max-width: 767px) {
     .home-stats__grid {
-      column-gap: 16px;
-    }
+      grid-template-columns: minmax(0, 1fr);
 
+      row-gap: clamp(40px, 10vw, 56px);
+    }
+  }
+
+  @media (max-width: 480px) {
     .home-stats__value {
       font-size: clamp(3.25rem, 16vw, 4.25rem);
     }
