@@ -8,25 +8,26 @@
  */
 export const SEO_LASTMOD: Readonly<Partial<Record<string, string>>> = {
   // Páginas corporativas
-  '/': '2026-11-30',
+  '/': '2026-12-01',
   '/proyectos-en-venta/': '2026-11-30',
-  '/proyectos-entregados/': '2026-11-30',
+  '/proyectos-entregados/': '2026-12-01',
   '/socios-estrategicos/': '2026-11-30',
 
   // Proyectos
   '/proyectos/cova-chilpancingo/': '2026-11-30',
-  '/proyectos/naos-resort-living/': '2026-11-30',
+  '/proyectos/naos-resort-living/': '2026-12-01',
   '/proyectos/porttica/': '2026-11-30',
   '/proyectos/sennse-hamburgo/': '2026-11-30',
   '/proyectos/sennse-juarez/': '2026-11-30',
   '/proyectos/sennse-liverpool/': '2026-11-30',
-  '/proyectos/sennse-vasconcelos/': '2026-11-30',
-  '/proyectos/the-wavve/': '2026-11-30',
+  '/proyectos/sennse-vasconcelos/': '2026-12-01',
+  '/proyectos/the-wavve/': '2026-12-01',
 
   // Zonas
   '/zonas/condesa/': '2026-11-30',
   '/zonas/juarez/': '2026-11-30',
 };
+
 export function getPageLastmod(route: string): string | undefined {
   const value = SEO_LASTMOD[route];
 
