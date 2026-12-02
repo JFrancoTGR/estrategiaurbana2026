@@ -2,35 +2,23 @@ import { getCollection } from 'astro:content';
 
 import { mapLocations, type MapLocation } from './map-locations';
 
-/*
- * Las ubicaciones de proyectos en venta ya viven
- * en la colección `projects`.
- *
- * Durante la migración conservamos aquí únicamente
- * las ubicaciones auxiliares que todavía no pertenecen
- * a un proyecto YAML.
- */
-const auxiliaryLocations: MapLocation[] = mapLocations.filter(
-  (location) => location.category !== 'venta',
-);
+export type MapMarket = 'cdmx' | 'tijuana';
 
-/*
- * Construye el dataset cartográfico utilizado
- * por el mapa maestro.
- *
- * Los proyectos son la fuente de verdad para:
- *
- * - nombre comercial
- * - coordenadas
- * - categoría
- * - visibilidad en Home
- *
- * `reconciled` no participa en ninguna lógica.
- */
-export async function getMapLocations(): Promise<MapLocation[]> {
+export type MarketMapLocation = MapLocation & {
+  market: MapMarket;
+};
+
+const auxiliaryLocations: MarketMapLocation[] = mapLocations
+  .filter((location) => location.category !== 'venta')
+  .map((location) => ({
+    ...location,
+    market: 'cdmx',
+  }));
+
+export async function getMapLocations(): Promise<MarketMapLocation[]> {
   const projects = await getCollection('projects');
 
-  const projectLocations: MapLocation[] = projects.flatMap((project) => {
+  const projectLocations: MarketMapLocation[] = projects.flatMap((project) => {
     const { location } = project.data;
 
     const homeMap = location.map?.home;
@@ -47,17 +35,11 @@ export async function getMapLocations(): Promise<MapLocation[]> {
         lat: coordinates.lat,
         lng: coordinates.lng,
         category: homeMap.category,
+        market: location.market,
       },
     ];
   });
 
-  /*
-   * Orden estable para que la numeración de pins y selector
-   * no dependa del orden interno del content loader.
-   *
-   * Sólo ordenamos proyectos; renta/oficina conservan
-   * todavía su orden histórico.
-   */
   projectLocations.sort((a, b) =>
     a.name.localeCompare(b.name, 'es', {
       sensitivity: 'base',

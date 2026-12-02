@@ -7,6 +7,10 @@ import officeIcon from '../../assets/img/home/zones-map/office.svg';
 
 const mapLocations = await getMapLocations();
 
+/* ---------------------------------
+ * Category configuration
+ * --------------------------------- */
+
 const categories = [
   {
     id: 'venta',
@@ -28,16 +32,66 @@ const categories = [
   },
 ] as const;
 
-const categoryGroups = categories.map((category) => ({
-  ...category,
+/* ---------------------------------
+ * Market configuration
+ * --------------------------------- */
 
-  locations: mapLocations.filter(
-    (location) => location.category === category.id,
-  ),
-}));
+const markets = [
+    {
+      id: 'cdmx',
+      title: 'CDMX',
+    },
+    {
+      id: 'tijuana',
+      title: 'TIJUANA',
+    },
+] as const;
+
+/* ---------------------------------
+ * Regional map datasets
+ * --------------------------------- */
+
+const marketGroups = markets.map((market) => {
+  const marketLocations = mapLocations.filter(
+    (location) => location.market === market.id,
+  );
+
+  const categoryGroups = categories
+    .map((category) => ({
+      ...category,
+
+      locations: marketLocations.filter(
+        (location) => location.category === category.id,
+      ),
+    }))
+    .filter((category) => category.locations.length > 0);
+
+  return {
+    ...market,
+
+    locations: marketLocations,
+    categoryGroups,
+  };
+});
 ---
 
-<section class='home-zones-map' data-home-zones-map>
+<section class='home-zones-maps'>
+  <div class='page-shell home-zones-maps__grid'>
+    {
+      marketGroups.map((market) => (
+        <article class='home-zones-maps__region'>
+          <h3
+            id={`home-zones-title-${market.id}`}
+            class='home-zones-maps__title'
+          >
+            {market.title}
+          </h3>
+
+          <div
+            class='home-zones-map'
+            data-home-zones-map
+            data-map-market={market.id}
+          >
   <!-- ---------------------------------
        Mobile selector trigger
   ---------------------------------- -->
@@ -46,7 +100,7 @@ const categoryGroups = categories.map((category) => ({
     class='home-zones-map__mobile-toggle'
     type='button'
     data-map-selector-open
-    aria-controls='home-zones-map-selector'
+    aria-controls={`home-zones-map-selector-${market.id}`}
     aria-expanded='false'
   >
     <span>Ver ubicaciones</span>
@@ -66,10 +120,10 @@ const categoryGroups = categories.map((category) => ({
   ---------------------------------- -->
 
   <nav
-    id='home-zones-map-selector'
+    id={`home-zones-map-selector-${market.id}`}
     class='home-zones-map__selector'
     data-map-selector
-    aria-label='Ubicaciones de Estrategia Urbana'
+    aria-label={`Ubicaciones de Estrategia Urbana en ${market.title}`}
   >
     <button
       class='home-zones-map__selector-close'
@@ -82,7 +136,7 @@ const categoryGroups = categories.map((category) => ({
 
     <ul class='home-zones-map__categories'>
       {
-        categoryGroups.map((category) => (
+        market.categoryGroups.map((category) => (
           <li
             class={`home-zones-map__category home-zones-map__category--${category.id}`}
             data-map-category={category.id}
@@ -92,7 +146,7 @@ const categoryGroups = categories.map((category) => ({
               type='button'
               data-map-category-trigger
               aria-expanded='false'
-              aria-controls={`map-category-${category.id}`}
+              aria-controls={`map-category-${market.id}-${category.id}`}
             >
               <img
                 class='home-zones-map__category-icon'
@@ -124,7 +178,7 @@ const categoryGroups = categories.map((category) => ({
             </button>
 
             <ul
-              id={`map-category-${category.id}`}
+              id={`map-category-${market.id}-${category.id}`}
               class='home-zones-map__locations'
               data-map-category-list
               aria-hidden='true'
@@ -157,25 +211,78 @@ const categoryGroups = categories.map((category) => ({
        Google Maps canvas
   ---------------------------------- -->
 
-  <div
-    class='home-zones-map__canvas'
-    data-zones-map
-    data-map-locations={JSON.stringify(mapLocations)}
-    role='region'
-    aria-label='Mapa de ubicaciones de Estrategia Urbana'
-  >
+   <div
+            class='home-zones-map__canvas'
+            data-zones-map
+            data-map-locations={JSON.stringify(market.locations)}
+            role='region'
+            aria-labelledby={`home-zones-title-${market.id}`}
+          />
+        </div>
+      </article>
+    ))
+  }
   </div>
 </section>
 
 <script>
-  import { mountPageUI } from '../../scripts/ui/page-lifecycle';
+  import { mountOnPageLoad } from '../../scripts/ui/page-lifecycle';
 
   import { initZonesMap } from '../../scripts/ui/zones-map';
 
-  mountPageUI('[data-zones-map]', initZonesMap);
+  mountOnPageLoad(() => {
+    const roots = document.querySelectorAll<HTMLElement>(
+      '.home-zones-maps [data-zones-map]',
+    );
+
+    const cleanups = Array.from(roots).map((root) =>
+      initZonesMap(root),
+    );
+
+    return () => {
+      cleanups.forEach((cleanup) => cleanup?.());
+    };
+  });
 </script>
 
 <style>
+  /* ---------------------------------
+   Regional maps layout
+  --------------------------------- */
+
+  .home-zones-maps {
+    width: 100%;
+
+    background-color: var(--color-background);
+  }
+
+  .home-zones-maps__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  width: 94%;
+  max-width: none;
+  margin-inline: auto;
+
+  gap: clamp(24px, 3vw, 48px);
+}
+
+  .home-zones-maps__region {
+    min-width: 0;
+  }
+
+  .home-zones-maps__title {
+    margin-bottom: clamp(24px, 2.5vw, 40px);
+
+    font-family: var(--font-primary);
+    font-size: clamp(1rem, 1.2vw, 1.25rem);
+    font-weight: var(--font-weight-semibold);
+
+    line-height: 1.2;
+    letter-spacing: 0.08em;
+    text-align: center;
+  }
+
   /* ---------------------------------
      Section
   --------------------------------- */
@@ -194,12 +301,12 @@ const categoryGroups = categories.map((category) => ({
   --------------------------------- */
 
   .home-zones-map__canvas {
-    width: 100%;
-    height: 800px;
+  width: 100%;
+  height: clamp(480px, 36vw, 650px);
 
-    min-height: 800px;
+  min-height: 0;
 
-    background-color: #f4f0eb;
+  background-color: #f4f0eb;
   }
 
   /* ---------------------------------
@@ -208,12 +315,12 @@ const categoryGroups = categories.map((category) => ({
 
   .home-zones-map__selector {
     position: absolute;
-    top: 70px;
-    left: 10px;
+    top: 50px;
+    left: 20px;
 
     z-index: 10;
 
-    width: 340px;
+    width: min(280px, calc(100% - 40px));
 
     padding: 10px;
 
@@ -296,7 +403,7 @@ const categoryGroups = categories.map((category) => ({
   .home-zones-map__category-icon {
     flex: 0 0 auto;
 
-    width: 25px;
+    width: 21px;
     height: auto;
   }
 
@@ -311,17 +418,17 @@ const categoryGroups = categories.map((category) => ({
   }
 
   .home-zones-map__category-label strong {
-    font-size: 16px;
-    font-weight: var(--font-weight-bold);
-    line-height: 16px;
+  font-size: 14px;
+  font-weight: var(--font-weight-bold);
+  line-height: 16px;
 
-    letter-spacing: 0.02em;
-  }
+  letter-spacing: 0.02em;
+}
 
-  .home-zones-map__category-label > span {
-    font-size: 14px;
-    line-height: 16px;
-  }
+.home-zones-map__category-label > span {
+  font-size: 12px;
+  line-height: 14px;
+}
 
   .home-zones-map__category-chevron {
     position: absolute;
@@ -349,7 +456,7 @@ const categoryGroups = categories.map((category) => ({
 
   .home-zones-map__locations {
     height: 0;
-    max-height: 400px;
+    max-height: 240px;
 
     overflow: hidden;
 
@@ -393,8 +500,8 @@ const categoryGroups = categories.map((category) => ({
 
     cursor: pointer;
 
-    font-size: 16px;
-    line-height: 26px;
+    font-size: 14px;
+    line-height: 24px;
     text-align: left;
 
     color: var(--color-black);
@@ -578,10 +685,27 @@ const categoryGroups = categories.map((category) => ({
      Responsive
   --------------------------------- */
 
+  /* ---------------------------------
+   Tablet layout
+  --------------------------------- */
+
+  @media (max-width: 1023px) {
+    .home-zones-maps__grid {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 56px;
+  }
+
+    .home-zones-map__canvas {
+      height: 600px;
+    }
+  }
+
   @media (max-width: 767px) {
     .home-zones-map__canvas {
-      min-height: 500px;
-    }
+  height: 500px;
+  min-height: 0;
+}
 
     .home-zones-map__mobile-toggle {
       display: flex;
