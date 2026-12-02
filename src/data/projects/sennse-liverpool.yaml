@@ -19,8 +19,8 @@ location:
     - Col. Juárez, CDMX
 
   coordinates:
-    lat: 19.428
-    lng: -99.1563
+    lat: 19.425095
+    lng: -99.162135
 
   map:
     home:

@@ -19,8 +19,8 @@ location:
     - Madero Sur, Zona Centro, Tijuana, Baja California
 
   coordinates:
-    lat: 32.5115555
-    lng: -117.0251622
+    lat: 32.511420
+    lng: -117.022680
 
   map:
     home:

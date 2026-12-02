@@ -8,8 +8,8 @@ location:
   label: Roma Sur, CDMX
 
   coordinates:
-    lat: 19.4036
-    lng: -99.1689
+    lat: 19.4051785
+    lng: -99.1606873
 
   map:
     home:
