@@ -51,16 +51,77 @@ export function initProjectSubnav(root: HTMLElement) {
   const setFixed = (next: boolean) => {
     if (isFixed === next) return;
 
+    const outgoingNav = next ? root : fixedRoot;
+    const incomingNav = next ? fixedRoot : root;
+
+    const focusedElement = document.activeElement;
+
+    const hasFocus =
+      focusedElement instanceof HTMLElement &&
+      outgoingNav.contains(focusedElement);
+
+    const focusedHref =
+      hasFocus && focusedElement instanceof HTMLAnchorElement
+        ? focusedElement.getAttribute('href')
+        : null;
+
     isFixed = next;
 
-    fixedRoot.classList.toggle('is-fixed-visible', next);
-    root.classList.toggle('is-flow-hidden', next);
+    /*
+     * Habilitar primero la representación entrante.
+     */
 
-    fixedRoot.toggleAttribute('inert', !next);
-    fixedRoot.setAttribute('aria-hidden', String(!next));
+    if (next) {
+      fixedRoot.classList.add('is-fixed-visible');
+    } else {
+      root.classList.remove('is-flow-hidden');
+    }
 
-    root.toggleAttribute('inert', next);
-    root.setAttribute('aria-hidden', String(next));
+    incomingNav.removeAttribute('inert');
+    incomingNav.setAttribute('aria-hidden', 'false');
+
+    /*
+     * Transferir el foco al enlace equivalente antes
+     * de ocultar la representación saliente.
+     */
+
+    if (hasFocus && focusedHref) {
+      const equivalentLink = Array.from(
+        incomingNav.querySelectorAll<HTMLAnchorElement>(
+          '[data-project-subnav-link]',
+        ),
+      ).find((link) => link.getAttribute('href') === focusedHref);
+
+      equivalentLink?.focus({ preventScroll: true });
+    }
+
+    /*
+     * Fallback defensivo: liberar el foco si la
+     * transferencia no pudo realizarse.
+     */
+
+    const remainingFocus = document.activeElement;
+
+    if (
+      remainingFocus instanceof HTMLElement &&
+      outgoingNav.contains(remainingFocus)
+    ) {
+      remainingFocus.blur();
+    }
+
+    /*
+     * Deshabilitar y ocultar la representación saliente
+     * solamente después de resolver el foco.
+     */
+
+    outgoingNav.setAttribute('inert', '');
+    outgoingNav.setAttribute('aria-hidden', 'true');
+
+    if (next) {
+      root.classList.add('is-flow-hidden');
+    } else {
+      fixedRoot.classList.remove('is-fixed-visible');
+    }
   };
 
   const pinThreshold = ScrollTrigger.create({
