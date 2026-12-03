@@ -491,6 +491,7 @@ const projects = defineCollection({
                         z.object({
                           image: image(),
                           alt: z.string().trim().min(1),
+                          discipline: z.string().trim().min(1).optional(),
                         }),
                       )
                       .min(1),

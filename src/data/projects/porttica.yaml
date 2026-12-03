@@ -411,11 +411,13 @@ detail:
   collaborators:
     visible: true
 
-    index: '05 / Colaboradores'
+    index: '05 / Socios estratégicos'
 
     items:
       - image: ../../assets/img/projects/collaborators/broissin.svg
         alt: Collaboradores del proyecto
+        discipline: Arquitectura
 
       - image: ../../assets/img/projects/collaborators/devas.svg
         alt: Collaboradores del proyecto
+        discipline: Paisajismo

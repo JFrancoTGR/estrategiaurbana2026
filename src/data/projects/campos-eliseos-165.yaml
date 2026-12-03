@@ -24,7 +24,7 @@ commercial:
 
 delivered:
   visible: true
-  order: 17
+  order: 20
 
   units: 5
   levels: 3

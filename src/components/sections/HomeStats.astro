@@ -45,7 +45,7 @@ const stats: Stat[] = [
   },
   {
     value: 136570,
-    label: 'm² construidos',
+    label: 'm² en desarrollo',
 
     minimumIntegerDigits: 2,
     maximumFractionDigits: 0,
@@ -179,14 +179,6 @@ const formatInitialValue = (stat: Stat) => {
     line-height: inherit;
   }
 
-  /*
-   * Separación discreta para sufijos
-   * lingüísticos como K, M, etc.
-   *
-   * Si posteriormente necesitamos %
-   * completamente pegado al número,
-   * podremos controlarlo por variante.
-   */
   .home-stats__suffix {
     margin-left: 0.1em;
   }
@@ -201,28 +193,20 @@ const formatInitialValue = (stat: Stat) => {
     font-weight: var(--font-weight-regular);
     line-height: 1.1;
   }
-
+  
   @media (max-width: 834px) {
     .home-stats {
       padding-block: clamp(64px, 10vw, 88px);
     }
 
     .home-stats__grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: minmax(0, 1fr);
 
-      row-gap: clamp(52px, 9vw, 78px);
+      row-gap: clamp(40px, 10vw, 78px);
     }
 
     .home-stats__value {
       font-size: clamp(3.7rem, 11vw, 5rem);
-    }
-  }
-
-  @media (max-width: 767px) {
-    .home-stats__grid {
-      grid-template-columns: minmax(0, 1fr);
-
-      row-gap: clamp(40px, 10vw, 56px);
     }
   }
 

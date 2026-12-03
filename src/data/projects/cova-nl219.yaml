@@ -29,7 +29,7 @@ commercial:
 
 delivered:
   visible: true
-  order: 9
+  order: 19
 
   units: 30
   levels: 8

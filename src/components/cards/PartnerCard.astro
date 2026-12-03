@@ -21,13 +21,17 @@ const { data } = partner;
   </figure>
 
   <p class='partner-card__caption'>
-    <span>{data.company}</span>
+    <span>{data.discipline}</span>
+
+    <span aria-hidden='true'> - </span>
+
+    <span>{data.partner}</span>
 
     {
       data.company && (
         <>
           <span aria-hidden='true'> - </span>
-          <span>{data.partner}</span>
+          <span>{data.company}</span>
         </>
       )
     }
@@ -56,7 +60,7 @@ const { data } = partner;
     margin-top: 12px;
 
     font-family: var(--font-primary);
-    font-size: 0.6875rem;
+    font-size: 0.5975rem;
     font-weight: var(--font-weight-medium);
     letter-spacing: 0.08em;
     line-height: 1.3;

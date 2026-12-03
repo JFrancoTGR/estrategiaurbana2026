@@ -295,14 +295,17 @@ detail:
   collaborators:
     visible: true
 
-    index: '05 / Colaboradores'
+    index: '05 / Socios estratégicos'
 
     items:
       - image: ../../assets/img/projects/collaborators/hacer.svg
         alt: Collaboradores del proyecto
+        discipline: Arquitectura
 
       - image: ../../assets/img/projects/collaborators/kalinka.svg
         alt: Collaboradores del proyecto
+        discipline: Interiorismo
 
       - image: ../../assets/img/projects/collaborators/tepetl.svg
         alt: Collaboradores del proyecto
+        discipline: Paisajismo

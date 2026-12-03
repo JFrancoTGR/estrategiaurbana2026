@@ -320,14 +320,17 @@ detail:
   collaborators:
     visible: true
 
-    index: '06 / Colaboradores'
+    index: '06 / Socios estratégicos'
 
     items:
       - image: ../../assets/img/projects/collaborators/kalinka.svg
         alt: Collaboradores del proyecto
+        discipline: Interiorismo
 
       - image: ../../assets/img/projects/collaborators/devas.svg
         alt: Collaboradores del proyecto
+        discipline: Paisajismo
 
       - image: ../../assets/img/projects/collaborators/domus.svg
         alt: Collaboradores del proyecto
+        discipline: Arquitectura

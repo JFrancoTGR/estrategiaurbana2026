@@ -25,7 +25,7 @@ commercial:
 
 delivered:
   visible: true
-  order: 16
+  order: 14
 
   units: 39
   levels: 6
@@ -51,4 +51,19 @@ delivered:
       alt: Detalle arquitectónico de Garden Polanco
 
     - image: ../../assets/img/projects/garden-polanco/gallery/06.webp
+      alt: Detalle arquitectónico de Garden Polanco
+
+    - image: ../../assets/img/projects/garden-polanco/gallery/07.webp
+      alt: Detalle arquitectónico de Garden Polanco
+
+    - image: ../../assets/img/projects/garden-polanco/gallery/08.webp
+      alt: Detalle arquitectónico de Garden Polanco
+
+    - image: ../../assets/img/projects/garden-polanco/gallery/09.webp
+      alt: Detalle arquitectónico de Garden Polanco
+
+    - image: ../../assets/img/projects/garden-polanco/gallery/10.webp
+      alt: Detalle arquitectónico de Garden Polanco
+
+    - image: ../../assets/img/projects/garden-polanco/gallery/11.webp
       alt: Detalle arquitectónico de Garden Polanco
