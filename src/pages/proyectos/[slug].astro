@@ -5,10 +5,14 @@ import { getCollection, getEntry } from 'astro:content';
 
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
+import { getZoneSchemaId } from '../../lib/seo/zone-schema';
+
 import {
   buildProjectSchema,
   getProjectSchemaId,
 } from '../../lib/seo/project-schema';
+
+import { buildBreadcrumbSchema } from '../../lib/seo/breadcrumb-schema';
 
 import ProjectHero from '../../components/sections/ProjectHero.astro';
 import ProjectSubnav from '../../components/sections/ProjectSubnav.astro';
@@ -122,11 +126,49 @@ const projectLocationMap =
       }
     : null;
 
+/*
+ * Identificación de la zona geográfica relacionada.
+ */
+
+const relatedZones = await getCollection(
+  'zones',
+  ({ id, data }) => id === location.zone && data.market === location.market,
+);
+
+const relatedZone = relatedZones[0];
+
+const relatedZoneSchemaId = relatedZone
+  ? getZoneSchemaId(relatedZone.id)
+  : undefined;
+
+/*
+ * Project Schema.
+ */
+
 const projectOgImage = `/seo/${project.id}.jpg`;
 
-const projectSchema = buildProjectSchema(project, projectOgImage);
+const projectSchema = buildProjectSchema(
+  project,
+  projectOgImage,
+  relatedZoneSchemaId,
+);
 
 const projectSchemaId = getProjectSchemaId(project.id);
+
+const breadcrumbSchema = buildBreadcrumbSchema([
+  {
+    name: 'Inicio',
+    path: '/',
+  },
+  {
+    name: 'Proyectos en Venta',
+    path: '/proyectos-en-venta/',
+  },
+  {
+    name: project.data.name,
+    path: `/proyectos/${project.id}/`,
+  },
+]);
 ---
 
 <BaseLayout
@@ -135,7 +177,7 @@ const projectSchemaId = getProjectSchemaId(project.id);
   ogImage={projectOgImage}
   ogImageAlt={`${project.data.name} | Estrategia Urbana`}
   headerTheme='overlay'
-  schemaNodes={[projectSchema]}
+  schemaNodes={[projectSchema, breadcrumbSchema]}
   schemaMainEntityId={projectSchemaId}
 >
   <ProjectSubnav slot='fixed-ui' mode='fixed' navigation={projectNavigation} />

@@ -12,6 +12,21 @@ import ZoneMap from '../../components/sections/ZoneMap.astro';
 import ZoneGallery from '../../components/sections/ZoneGallery.astro';
 import ZoneProjects from '../../components/sections/ZoneProjects.astro';
 
+import { buildBreadcrumbSchema } from '../../lib/seo/breadcrumb-schema';
+
+import { buildCollectionSchema } from '../../lib/seo/collection-schema';
+
+import { buildZoneSchema, getZoneSchemaId } from '../../lib/seo/zone-schema';
+
+import {
+  getProjectSchemaId,
+  getProjectCanonicalUrl,
+} from '../../lib/seo/project-schema';
+
+/*
+ * Generación de rutas estáticas.
+ */
+
 export const getStaticPaths = (async () => {
   const zones = await getCollection('zones');
 
@@ -38,15 +53,101 @@ if (!zone) {
   throw new Error(`No se encontró la zona "${zoneId}".`);
 }
 
+/*
+ * Navegación entre zonas.
+ */
+
 const navigationZones = (
   await getCollection('zones', ({ data }) => data.navigation.visible)
 ).sort((a, b) => a.data.navigation.order - b.data.navigation.order);
+
+/*
+ * Universo de proyectos relacionados geográficamente.
+ */
+
+const zoneProjects = await getCollection(
+  'projects',
+  ({ data }) =>
+    data.location.zone === zone.id && data.location.market === zone.data.market,
+);
+
+/*
+ * Colección comercial de proyectos de la zona.
+ */
+
+const projects = zoneProjects
+  .filter(({ data }) => data.commercial.available && Boolean(data.card))
+  .sort((a, b) => {
+    const orderA = a.data.home?.order ?? Number.MAX_SAFE_INTEGER;
+
+    const orderB = b.data.home?.order ?? Number.MAX_SAFE_INTEGER;
+
+    return orderA - orderB || a.data.name.localeCompare(b.data.name, 'es');
+  });
+
+/*
+ * Breadcrumb Schema.
+ */
+
+const zonePath = `/zonas/${zone.id}/`;
+
+const breadcrumbSchema = buildBreadcrumbSchema([
+  {
+    name: 'Inicio',
+    path: '/',
+  },
+  {
+    name: zone.data.name,
+    path: zonePath,
+  },
+]);
+
+/*
+ * Zone Schema.
+ */
+
+const zoneSchemaId = getZoneSchemaId(zone.id);
+
+const zoneSchema = buildZoneSchema(zone, zoneProjects);
+
+/*
+ * Collection Schema.
+ */
+
+const collectionSchema =
+  projects.length > 0
+    ? buildCollectionSchema(
+        zonePath,
+
+        `Proyectos en venta en ${zone.data.name}`,
+
+        projects.map((project) => ({
+          '@type': 'ApartmentComplex',
+
+          name: project.data.name,
+
+          ...(project.data.detail?.visible === true
+            ? {
+                '@id': getProjectSchemaId(project.id),
+
+                url: getProjectCanonicalUrl(project.id),
+              }
+            : {}),
+        })),
+      )
+    : null;
 ---
 
 <BaseLayout
   title={zone.data.seo.title}
   description={zone.data.seo.description}
   headerTheme='overlay'
+  schemaNodes={[
+    breadcrumbSchema,
+    zoneSchema,
+    ...(collectionSchema ? [collectionSchema] : []),
+  ]}
+  schemaMainEntityId={zoneSchemaId}
 >
   <ZoneHero
     image={zone.data.hero.image}
@@ -69,5 +170,5 @@ const navigationZones = (
 
   <ZoneGallery gallery={zone.data.gallery} />
 
-  <ZoneProjects zoneId={zone.id} zoneName={zone.data.name} />
+  <ZoneProjects projects={projects} zoneName={zone.data.name} />
 </BaseLayout>

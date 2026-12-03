@@ -1,11 +1,13 @@
 ---
-import { getCollection } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
 
 import PartnerProfileCard from '../cards/PartnerProfileCard.astro';
 
-const partners = (await getCollection('partners')).sort(
-  (a, b) => a.data.order - b.data.order,
-);
+interface Props {
+  partners: CollectionEntry<'partners'>[];
+}
+
+const { partners } = Astro.props;
 ---
 
 <section class='partners-grid' data-motion='partners-grid'>

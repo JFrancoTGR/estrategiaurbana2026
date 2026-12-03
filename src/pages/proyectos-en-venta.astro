@@ -1,17 +1,92 @@
 ---
+import { getCollection } from 'astro:content';
+
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 import ProjectsListingHero from '../components/sections/ProjectsListingHero.astro';
 import ProjectsGrid from '../components/sections/ProjectsGrid.astro';
+import ContactForm from '../components/sections/ContactForm.astro';
 
 import heroImage from '../assets/img/sections/projects/hero.webp';
 
-import ContactForm from '../components/sections/ContactForm.astro';
+import { buildBreadcrumbSchema } from '../lib/seo/breadcrumb-schema';
+
+import {
+  buildCollectionSchema,
+  getCollectionSchemaId,
+} from '../lib/seo/collection-schema';
+
+import {
+  getProjectSchemaId,
+  getProjectCanonicalUrl,
+} from '../lib/seo/project-schema';
+
+/*
+ * Colección comercial de proyectos.
+ */
+
+const projects = (
+  await getCollection(
+    'projects',
+    ({ data }) => data.commercial.available && Boolean(data.card),
+  )
+).sort((a, b) => {
+  const orderA = a.data.home?.order ?? Number.MAX_SAFE_INTEGER;
+
+  const orderB = b.data.home?.order ?? Number.MAX_SAFE_INTEGER;
+
+  return orderA - orderB || a.data.name.localeCompare(b.data.name, 'es');
+});
+
+/*
+ * Breadcrumb Schema.
+ */
+
+const breadcrumbSchema = buildBreadcrumbSchema([
+  {
+    name: 'Inicio',
+    path: '/',
+  },
+  {
+    name: 'Proyectos en Venta',
+    path: '/proyectos-en-venta/',
+  },
+]);
+
+/*
+ * Collection Schema.
+ */
+
+const collectionPath = '/proyectos-en-venta/';
+
+const collectionSchemaId = getCollectionSchemaId(collectionPath);
+
+const collectionSchema = buildCollectionSchema(
+  collectionPath,
+
+  'Proyectos en Venta',
+
+  projects.map((project) => ({
+    '@type': 'ApartmentComplex',
+
+    name: project.data.name,
+
+    ...(project.data.detail?.visible === true
+      ? {
+          '@id': getProjectSchemaId(project.id),
+
+          url: getProjectCanonicalUrl(project.id),
+        }
+      : {}),
+  })),
+);
 ---
 
 <BaseLayout
   title='Proyectos en Venta | Estrategia Urbana'
   description='Conoce los desarrollos inmobiliarios de Estrategia Urbana.'
+  schemaNodes={[breadcrumbSchema, collectionSchema]}
+  schemaMainEntityId={collectionSchemaId}
 >
   <ProjectsListingHero
     image={heroImage}
@@ -22,6 +97,7 @@ import ContactForm from '../components/sections/ContactForm.astro';
     }}
   />
 
-  <ProjectsGrid />
+  <ProjectsGrid projects={projects} />
+
   <ContactForm />
 </BaseLayout>

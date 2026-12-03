@@ -30,7 +30,61 @@
       "description": 0,
       "canonical": 0
     },
-    "withIssues": 0
+    "withIssues": 0,
+    "structuredData": {
+      "pagesWithJsonLd": 14,
+      "pagesExpectedJsonLd": 14,
+      "pagesWithIssues": 0,
+      "topLevelEntities": 44,
+      "uniqueEntityIds": 52,
+      "referencesChecked": 78,
+      "geographicRelations": 5,
+      "listItems": 40,
+      "visualChecks": 5,
+      "typeCounts": {
+        "Organization": 1,
+        "ImageObject": 1,
+        "WebSite": 1,
+        "WebPage": 11,
+        "CollectionPage": 3,
+        "BreadcrumbList": 13,
+        "ListItem": 74,
+        "ItemList": 5,
+        "ApartmentComplex": 21,
+        "Place": 42,
+        "PropertyValue": 46,
+        "GeoCoordinates": 8,
+        "QuantitativeValue": 8,
+        "Person": 8
+      },
+      "pageCoverage": {
+        "Organization": 1,
+        "ImageObject": 1,
+        "WebSite": 1,
+        "WebPage": 11,
+        "CollectionPage": 3,
+        "BreadcrumbList": 13,
+        "ListItem": 13,
+        "ItemList": 5,
+        "ApartmentComplex": 11,
+        "Place": 3,
+        "PropertyValue": 9,
+        "GeoCoordinates": 8,
+        "QuantitativeValue": 8,
+        "Person": 1
+      },
+      "siteIssues": []
+    },
+    "sitemap": {
+      "exists": true,
+      "urls": 14,
+      "expected": 14,
+      "missing": [],
+      "unexpected": [],
+      "duplicateUrls": [],
+      "issues": []
+    },
+    "siteIssues": []
   },
   "duplicates": {
     "title": [],
@@ -78,7 +132,22 @@
         "robots": 1
       },
       "noindex": false,
-      "issues": []
+      "issues": [],
+      "structuredData": {
+        "scripts": 1,
+        "nodeCount": 3,
+        "topLevelTypes": [
+          "Organization",
+          "WebSite",
+          "WebPage"
+        ],
+        "ids": [
+          "https://estrategiaurbana.com.mx/#organization",
+          "https://estrategiaurbana.com.mx/#website",
+          "https://estrategiaurbana.com.mx/#webpage"
+        ],
+        "itemLists": []
+      }
     },
     {
       "file": "proyectos-en-venta/index.html",
@@ -120,7 +189,30 @@
         "robots": 1
       },
       "noindex": false,
-      "issues": []
+      "issues": [],
+      "structuredData": {
+        "scripts": 1,
+        "nodeCount": 3,
+        "topLevelTypes": [
+          "CollectionPage",
+          "BreadcrumbList",
+          "ItemList"
+        ],
+        "ids": [
+          "https://estrategiaurbana.com.mx/proyectos-en-venta/#webpage",
+          "https://estrategiaurbana.com.mx/proyectos-en-venta/#breadcrumb",
+          "https://estrategiaurbana.com.mx/proyectos-en-venta/#itemlist"
+        ],
+        "itemLists": [
+          {
+            "id": "https://estrategiaurbana.com.mx/proyectos-en-venta/#itemlist",
+            "declared": 8,
+            "actual": 8,
+            "visual": 8,
+            "visualOrderMatches": true
+          }
+        ]
+      }
     },
     {
       "file": "proyectos-entregados/index.html",
@@ -162,7 +254,30 @@
         "robots": 1
       },
       "noindex": false,
-      "issues": []
+      "issues": [],
+      "structuredData": {
+        "scripts": 1,
+        "nodeCount": 3,
+        "topLevelTypes": [
+          "CollectionPage",
+          "BreadcrumbList",
+          "ItemList"
+        ],
+        "ids": [
+          "https://estrategiaurbana.com.mx/proyectos-entregados/#webpage",
+          "https://estrategiaurbana.com.mx/proyectos-entregados/#breadcrumb",
+          "https://estrategiaurbana.com.mx/proyectos-entregados/#itemlist"
+        ],
+        "itemLists": [
+          {
+            "id": "https://estrategiaurbana.com.mx/proyectos-entregados/#itemlist",
+            "declared": 19,
+            "actual": 19,
+            "visual": 19,
+            "visualOrderMatches": true
+          }
+        ]
+      }
     },
     {
       "file": "proyectos/cova-chilpancingo/index.html",
@@ -204,7 +319,22 @@
         "robots": 1
       },
       "noindex": false,
-      "issues": []
+      "issues": [],
+      "structuredData": {
+        "scripts": 1,
+        "nodeCount": 3,
+        "topLevelTypes": [
+          "WebPage",
+          "ApartmentComplex",
+          "BreadcrumbList"
+        ],
+        "ids": [
+          "https://estrategiaurbana.com.mx/proyectos/cova-chilpancingo/#webpage",
+          "https://estrategiaurbana.com.mx/proyectos/cova-chilpancingo/#project",
+          "https://estrategiaurbana.com.mx/proyectos/cova-chilpancingo/#breadcrumb"
+        ],
+        "itemLists": []
+      }
     },
     {
       "file": "proyectos/naos-resort-living/index.html",
@@ -246,7 +376,22 @@
         "robots": 1
       },
       "noindex": false,
-      "issues": []
+      "issues": [],
+      "structuredData": {
+        "scripts": 1,
+        "nodeCount": 3,
+        "topLevelTypes": [
+          "WebPage",
+          "ApartmentComplex",
+          "BreadcrumbList"
+        ],
+        "ids": [
+          "https://estrategiaurbana.com.mx/proyectos/naos-resort-living/#webpage",
+          "https://estrategiaurbana.com.mx/proyectos/naos-resort-living/#project",
+          "https://estrategiaurbana.com.mx/proyectos/naos-resort-living/#breadcrumb"
+        ],
+        "itemLists": []
+      }
     },
     {
       "file": "proyectos/porttica/index.html",
@@ -288,7 +433,22 @@
         "robots": 1
       },
       "noindex": false,
-      "issues": []
+      "issues": [],
+      "structuredData": {
+        "scripts": 1,
+        "nodeCount": 3,
+        "topLevelTypes": [
+          "WebPage",
+          "ApartmentComplex",
+          "BreadcrumbList"
+        ],
+        "ids": [
+          "https://estrategiaurbana.com.mx/proyectos/porttica/#webpage",
+          "https://estrategiaurbana.com.mx/proyectos/porttica/#project",
+          "https://estrategiaurbana.com.mx/proyectos/porttica/#breadcrumb"
+        ],
+        "itemLists": []
+      }
     },
     {
       "file": "proyectos/sennse-hamburgo/index.html",
@@ -330,7 +490,22 @@
         "robots": 1
       },
       "noindex": false,
-      "issues": []
+      "issues": [],
+      "structuredData": {
+        "scripts": 1,
+        "nodeCount": 3,
+        "topLevelTypes": [
+          "WebPage",
+          "ApartmentComplex",
+          "BreadcrumbList"
+        ],
+        "ids": [
+          "https://estrategiaurbana.com.mx/proyectos/sennse-hamburgo/#webpage",
+          "https://estrategiaurbana.com.mx/proyectos/sennse-hamburgo/#project",
+          "https://estrategiaurbana.com.mx/proyectos/sennse-hamburgo/#breadcrumb"
+        ],
+        "itemLists": []
+      }
     },
     {
       "file": "proyectos/sennse-juarez/index.html",
@@ -338,10 +513,10 @@
       "expectedCanonical": "https://estrategiaurbana.com.mx/proyectos/sennse-juarez/",
       "excluded": false,
       "values": {
-        "title": "SENNSE Juárez | Departamentos en venta la Juárez",
+        "title": "SENNSE Juárez | Departamentos en venta en la Juárez",
         "canonical": "https://estrategiaurbana.com.mx/proyectos/sennse-juarez/",
         "description": "Conoce SENNSE Juárez, un desarrollo residencial en Nápoles 86, con departamentos de 1 y 2 recámaras, roof garden y coworking en la colonia Juárez.",
-        "og:title": "SENNSE Juárez | Departamentos en venta la Juárez",
+        "og:title": "SENNSE Juárez | Departamentos en venta en la Juárez",
         "og:description": "Conoce SENNSE Juárez, un desarrollo residencial en Nápoles 86, con departamentos de 1 y 2 recámaras, roof garden y coworking en la colonia Juárez.",
         "og:image": "https://estrategiaurbana.com.mx/seo/sennse-juarez.jpg",
         "og:url": "https://estrategiaurbana.com.mx/proyectos/sennse-juarez/",
@@ -349,7 +524,7 @@
         "og:site_name": "Estrategia Urbana",
         "og:locale": "es_MX",
         "twitter:card": "summary_large_image",
-        "twitter:title": "SENNSE Juárez | Departamentos en venta la Juárez",
+        "twitter:title": "SENNSE Juárez | Departamentos en venta en la Juárez",
         "twitter:description": "Conoce SENNSE Juárez, un desarrollo residencial en Nápoles 86, con departamentos de 1 y 2 recámaras, roof garden y coworking en la colonia Juárez.",
         "twitter:image": "https://estrategiaurbana.com.mx/seo/sennse-juarez.jpg",
         "robots": "index, follow, max-image-preview:large"
@@ -372,7 +547,22 @@
         "robots": 1
       },
       "noindex": false,
-      "issues": []
+      "issues": [],
+      "structuredData": {
+        "scripts": 1,
+        "nodeCount": 3,
+        "topLevelTypes": [
+          "WebPage",
+          "ApartmentComplex",
+          "BreadcrumbList"
+        ],
+        "ids": [
+          "https://estrategiaurbana.com.mx/proyectos/sennse-juarez/#webpage",
+          "https://estrategiaurbana.com.mx/proyectos/sennse-juarez/#project",
+          "https://estrategiaurbana.com.mx/proyectos/sennse-juarez/#breadcrumb"
+        ],
+        "itemLists": []
+      }
     },
     {
       "file": "proyectos/sennse-liverpool/index.html",
@@ -414,7 +604,22 @@
         "robots": 1
       },
       "noindex": false,
-      "issues": []
+      "issues": [],
+      "structuredData": {
+        "scripts": 1,
+        "nodeCount": 3,
+        "topLevelTypes": [
+          "WebPage",
+          "ApartmentComplex",
+          "BreadcrumbList"
+        ],
+        "ids": [
+          "https://estrategiaurbana.com.mx/proyectos/sennse-liverpool/#webpage",
+          "https://estrategiaurbana.com.mx/proyectos/sennse-liverpool/#project",
+          "https://estrategiaurbana.com.mx/proyectos/sennse-liverpool/#breadcrumb"
+        ],
+        "itemLists": []
+      }
     },
     {
       "file": "proyectos/sennse-vasconcelos/index.html",
@@ -456,7 +661,22 @@
         "robots": 1
       },
       "noindex": false,
-      "issues": []
+      "issues": [],
+      "structuredData": {
+        "scripts": 1,
+        "nodeCount": 3,
+        "topLevelTypes": [
+          "WebPage",
+          "ApartmentComplex",
+          "BreadcrumbList"
+        ],
+        "ids": [
+          "https://estrategiaurbana.com.mx/proyectos/sennse-vasconcelos/#webpage",
+          "https://estrategiaurbana.com.mx/proyectos/sennse-vasconcelos/#project",
+          "https://estrategiaurbana.com.mx/proyectos/sennse-vasconcelos/#breadcrumb"
+        ],
+        "itemLists": []
+      }
     },
     {
       "file": "proyectos/the-wavve/index.html",
@@ -498,7 +718,22 @@
         "robots": 1
       },
       "noindex": false,
-      "issues": []
+      "issues": [],
+      "structuredData": {
+        "scripts": 1,
+        "nodeCount": 3,
+        "topLevelTypes": [
+          "WebPage",
+          "ApartmentComplex",
+          "BreadcrumbList"
+        ],
+        "ids": [
+          "https://estrategiaurbana.com.mx/proyectos/the-wavve/#webpage",
+          "https://estrategiaurbana.com.mx/proyectos/the-wavve/#project",
+          "https://estrategiaurbana.com.mx/proyectos/the-wavve/#breadcrumb"
+        ],
+        "itemLists": []
+      }
     },
     {
       "file": "socios-estrategicos/index.html",
@@ -540,7 +775,30 @@
         "robots": 1
       },
       "noindex": false,
-      "issues": []
+      "issues": [],
+      "structuredData": {
+        "scripts": 1,
+        "nodeCount": 3,
+        "topLevelTypes": [
+          "CollectionPage",
+          "BreadcrumbList",
+          "ItemList"
+        ],
+        "ids": [
+          "https://estrategiaurbana.com.mx/socios-estrategicos/#webpage",
+          "https://estrategiaurbana.com.mx/socios-estrategicos/#breadcrumb",
+          "https://estrategiaurbana.com.mx/socios-estrategicos/#itemlist"
+        ],
+        "itemLists": [
+          {
+            "id": "https://estrategiaurbana.com.mx/socios-estrategicos/#itemlist",
+            "declared": 8,
+            "actual": 8,
+            "visual": 8,
+            "visualOrderMatches": true
+          }
+        ]
+      }
     },
     {
       "file": "zonas/condesa/index.html",
@@ -582,7 +840,32 @@
         "robots": 1
       },
       "noindex": false,
-      "issues": []
+      "issues": [],
+      "structuredData": {
+        "scripts": 1,
+        "nodeCount": 4,
+        "topLevelTypes": [
+          "WebPage",
+          "BreadcrumbList",
+          "Place",
+          "ItemList"
+        ],
+        "ids": [
+          "https://estrategiaurbana.com.mx/zonas/condesa/#webpage",
+          "https://estrategiaurbana.com.mx/zonas/condesa/#breadcrumb",
+          "https://estrategiaurbana.com.mx/zonas/condesa/#place",
+          "https://estrategiaurbana.com.mx/zonas/condesa/#itemlist"
+        ],
+        "itemLists": [
+          {
+            "id": "https://estrategiaurbana.com.mx/zonas/condesa/#itemlist",
+            "declared": 2,
+            "actual": 2,
+            "visual": 2,
+            "visualOrderMatches": true
+          }
+        ]
+      }
     },
     {
       "file": "zonas/juarez/index.html",
@@ -624,7 +907,32 @@
         "robots": 1
       },
       "noindex": false,
-      "issues": []
+      "issues": [],
+      "structuredData": {
+        "scripts": 1,
+        "nodeCount": 4,
+        "topLevelTypes": [
+          "WebPage",
+          "BreadcrumbList",
+          "Place",
+          "ItemList"
+        ],
+        "ids": [
+          "https://estrategiaurbana.com.mx/zonas/juarez/#webpage",
+          "https://estrategiaurbana.com.mx/zonas/juarez/#breadcrumb",
+          "https://estrategiaurbana.com.mx/zonas/juarez/#place",
+          "https://estrategiaurbana.com.mx/zonas/juarez/#itemlist"
+        ],
+        "itemLists": [
+          {
+            "id": "https://estrategiaurbana.com.mx/zonas/juarez/#itemlist",
+            "declared": 3,
+            "actual": 3,
+            "visual": 3,
+            "visualOrderMatches": true
+          }
+        ]
+      }
     }
   ]
 }

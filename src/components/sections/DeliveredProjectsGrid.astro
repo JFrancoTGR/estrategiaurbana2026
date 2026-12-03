@@ -1,22 +1,16 @@
 ---
-import { getCollection } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
 
 import DeliveredProjectCard from '../cards/DeliveredProjectCard.astro';
 
+interface Props {
+  projects: CollectionEntry<'projects'>[];
+}
+
+const { projects } = Astro.props;
+
 const INITIAL_COUNT = 12;
 const REVEAL_BATCH = 4;
-
-const projects = (
-  await getCollection(
-    'projects',
-    ({ data }) =>
-      data.status === 'entregado' && data.delivered?.visible === true,
-  )
-).sort(
-  (a, b) =>
-    (a.data.delivered?.order ?? Number.MAX_SAFE_INTEGER) -
-    (b.data.delivered?.order ?? Number.MAX_SAFE_INTEGER),
-);
 
 const hasMoreProjects = projects.length > INITIAL_COUNT;
 ---

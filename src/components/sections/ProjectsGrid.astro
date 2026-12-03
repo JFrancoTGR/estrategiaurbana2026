@@ -1,5 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
 
 import ProjectCard from '../cards/ProjectCard.astro';
 
@@ -8,21 +8,14 @@ import {
   COMMERCIAL_PROJECT_STATUS_VALUES,
 } from '../../config/project-status';
 
+interface Props {
+  projects: CollectionEntry<'projects'>[];
+}
+
+const { projects } = Astro.props;
+
 const INITIAL_COUNT = 12;
 const REVEAL_BATCH = 4;
-
-const projects = (
-  await getCollection(
-    'projects',
-    ({ data }) => data.commercial.available && Boolean(data.card),
-  )
-).sort((a, b) => {
-  const orderA = a.data.home?.order ?? Number.MAX_SAFE_INTEGER;
-
-  const orderB = b.data.home?.order ?? Number.MAX_SAFE_INTEGER;
-
-  return orderA - orderB || a.data.name.localeCompare(b.data.name, 'es');
-});
 
 const hasMoreProjects = projects.length > INITIAL_COUNT;
 ---

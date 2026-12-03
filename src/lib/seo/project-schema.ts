@@ -39,6 +39,7 @@ function parsePositiveInteger(value?: string): number | undefined {
 export function buildProjectSchema(
   project: ProjectEntry,
   imagePath: string,
+  zoneSchemaId?: string,
 ): SchemaNode {
   const { name, seo, detail, location } = project.data;
 
@@ -71,6 +72,14 @@ export function buildProjectSchema(
     mainEntityOfPage: {
       '@id': `${canonicalUrl}#webpage`,
     },
+
+    ...(zoneSchemaId
+      ? {
+          containedInPlace: {
+            '@id': zoneSchemaId,
+          },
+        }
+      : {}),
 
     ...(location.address?.length
       ? {

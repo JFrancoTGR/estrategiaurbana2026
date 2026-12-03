@@ -1,17 +1,130 @@
 ---
+import { getCollection } from 'astro:content';
+
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 import ProjectsListingHero from '../components/sections/ProjectsListingHero.astro';
 import DeliveredProjectsGrid from '../components/sections/DeliveredProjectsGrid.astro';
-
 import ContactForm from '../components/sections/ContactForm.astro';
 
 import heroImage from '../assets/img/sections/delivered-projects/hero.webp';
+
+import { buildBreadcrumbSchema } from '../lib/seo/breadcrumb-schema';
+
+import {
+  buildCollectionSchema,
+  getCollectionSchemaId,
+} from '../lib/seo/collection-schema';
+
+import {
+  getProjectSchemaId,
+  getProjectCanonicalUrl,
+} from '../lib/seo/project-schema';
+
+/*
+ * Colección de proyectos entregados.
+ */
+
+const projects = (
+  await getCollection(
+    'projects',
+    ({ data }) =>
+      data.status === 'entregado' && data.delivered?.visible === true,
+  )
+).sort(
+  (a, b) =>
+    (a.data.delivered?.order ?? Number.MAX_SAFE_INTEGER) -
+    (b.data.delivered?.order ?? Number.MAX_SAFE_INTEGER),
+);
+
+/*
+ * Breadcrumb Schema.
+ */
+
+const breadcrumbSchema = buildBreadcrumbSchema([
+  {
+    name: 'Inicio',
+    path: '/',
+  },
+  {
+    name: 'Proyectos Entregados',
+    path: '/proyectos-entregados/',
+  },
+]);
+
+/*
+ * Collection Schema.
+ */
+
+const collectionPath = '/proyectos-entregados/';
+
+const collectionSchemaId = getCollectionSchemaId(collectionPath);
+
+const collectionSchema = buildCollectionSchema(
+  collectionPath,
+
+  'Proyectos Entregados',
+
+  projects.map((project) => {
+    const { name, location, delivered, detail } = project.data;
+
+    const hasPublicDetail = detail?.visible === true;
+
+    const additionalProperties = [
+      ...(delivered?.units !== undefined
+        ? [
+            {
+              '@type': 'PropertyValue',
+              name: 'Unidades',
+              value: delivered.units,
+            },
+          ]
+        : []),
+
+      ...(delivered?.levels !== undefined
+        ? [
+            {
+              '@type': 'PropertyValue',
+              name: 'Niveles',
+              value: delivered.levels,
+            },
+          ]
+        : []),
+    ];
+
+    return {
+      '@type': hasPublicDetail ? 'ApartmentComplex' : 'Place',
+
+      name,
+
+      containedInPlace: {
+        '@type': 'Place',
+        name: location.label,
+      },
+
+      ...(hasPublicDetail
+        ? {
+            '@id': getProjectSchemaId(project.id),
+
+            url: getProjectCanonicalUrl(project.id),
+          }
+        : {}),
+
+      ...(additionalProperties.length > 0
+        ? {
+            additionalProperty: additionalProperties,
+          }
+        : {}),
+    };
+  }),
+);
 ---
 
 <BaseLayout
   title='Proyectos Entregados | Estrategia Urbana'
   description='Conoce algunos de los proyectos entregados por Estrategia Urbana.'
+  schemaNodes={[breadcrumbSchema, collectionSchema]}
+  schemaMainEntityId={collectionSchemaId}
 >
   <ProjectsListingHero
     image={heroImage}
@@ -22,6 +135,7 @@ import heroImage from '../assets/img/sections/delivered-projects/hero.webp';
     }}
   />
 
-  <DeliveredProjectsGrid />
+  <DeliveredProjectsGrid projects={projects} />
+
   <ContactForm />
 </BaseLayout>

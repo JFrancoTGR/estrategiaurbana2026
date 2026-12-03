@@ -9,6 +9,7 @@ interface PageSchemaInput {
   title: string;
   description: string;
   mainEntityId?: string;
+  breadcrumbId?: string;
 }
 
 /*
@@ -85,7 +86,14 @@ export function buildWebsiteSchema(): SchemaNode {
  */
 
 export function buildWebPageSchema(input: PageSchemaInput): SchemaNode {
-  const { pathname, canonicalUrl, title, description, mainEntityId } = input;
+  const {
+    pathname,
+    canonicalUrl,
+    title,
+    description,
+    mainEntityId,
+    breadcrumbId,
+  } = input;
 
   const resolvedMainEntityId =
     mainEntityId ?? (pathname === '/' ? SCHEMA_IDS.organization : undefined);
@@ -115,6 +123,14 @@ export function buildWebPageSchema(input: PageSchemaInput): SchemaNode {
     publisher: {
       '@id': SCHEMA_IDS.organization,
     },
+
+    ...(breadcrumbId
+      ? {
+          breadcrumb: {
+            '@id': breadcrumbId,
+          },
+        }
+      : {}),
 
     ...(lastmod ? { dateModified: lastmod } : {}),
 
@@ -147,10 +163,54 @@ export function buildStructuredData(
     graph.push(buildOrganizationSchema(), buildWebsiteSchema());
   }
 
-  graph.push(buildWebPageSchema(input), ...additionalNodes);
+  /*
+   * Identificar el breadcrumb asociado a la página.
+   */
+
+  const breadcrumbNode = additionalNodes.find(
+    (node) => node['@type'] === 'BreadcrumbList',
+  );
+
+  const breadcrumbId = breadcrumbNode?.['@id'];
+
+  /*
+   * Construir la entidad principal de la página.
+   */
+
+  const pageSchema = buildWebPageSchema({
+    ...input,
+
+    breadcrumbId: typeof breadcrumbId === 'string' ? breadcrumbId : undefined,
+  });
+
+  /*
+   * Relacionar el listado complementario de proyectos
+   * en las páginas de zonas geográficas.
+   */
+
+  if (input.pathname.startsWith('/zonas/')) {
+    const collectionNode = additionalNodes.find(
+      (node) => node['@type'] === 'ItemList',
+    );
+
+    const collectionId = collectionNode?.['@id'];
+
+    if (typeof collectionId === 'string') {
+      pageSchema.mentions = {
+        '@id': collectionId,
+      };
+    }
+  }
+
+  /*
+   * Consolidar la página y sus entidades relacionadas.
+   */
+
+  graph.push(pageSchema, ...additionalNodes);
 
   return {
     '@context': 'https://schema.org',
+
     '@graph': graph,
   };
 }

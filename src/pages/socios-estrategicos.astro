@@ -1,13 +1,81 @@
 ---
+import { getCollection } from 'astro:content';
+
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 import PartnersGrid from '../components/sections/PartnersGrid.astro';
+
+import { SEO_CONFIG } from '../config/seo';
+
+import { buildBreadcrumbSchema } from '../lib/seo/breadcrumb-schema';
+
+import {
+  buildCollectionSchema,
+  getCollectionSchemaId,
+} from '../lib/seo/collection-schema';
+
+/*
+ * Colección de socios estratégicos.
+ */
+
+const partners = (await getCollection('partners')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+
+/*
+ * Breadcrumb Schema.
+ */
+
+const breadcrumbSchema = buildBreadcrumbSchema([
+  {
+    name: 'Inicio',
+    path: '/',
+  },
+  {
+    name: 'Socios Estratégicos',
+    path: '/socios-estrategicos/',
+  },
+]);
+
+/*
+ * Collection Schema.
+ */
+
+const collectionPath = '/socios-estrategicos/';
+
+const collectionSchemaId = getCollectionSchemaId(collectionPath);
+
+const canonicalUrl = new URL(collectionPath, SEO_CONFIG.siteUrl).href;
+
+const collectionSchema = buildCollectionSchema(
+  collectionPath,
+
+  'Socios Estratégicos',
+
+  partners.map((partner) => ({
+    '@type': 'Person',
+
+    '@id': `${canonicalUrl}#partner-${partner.id}`,
+
+    name: partner.data.partner,
+
+    knowsAbout: partner.data.discipline,
+
+    ...(partner.data.description
+      ? {
+          description: partner.data.description,
+        }
+      : {}),
+  })),
+);
 ---
 
 <BaseLayout
   title='Socios Estratégicos | Estrategia Urbana'
   description='Conoce a los especialistas y firmas que colaboran con Estrategia Urbana en el desarrollo de nuestros proyectos.'
   headerTheme='light'
+  schemaNodes={[breadcrumbSchema, collectionSchema]}
+  schemaMainEntityId={collectionSchemaId}
 >
-  <PartnersGrid />
+  <PartnersGrid partners={partners} />
 </BaseLayout>

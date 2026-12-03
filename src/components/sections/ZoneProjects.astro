@@ -1,30 +1,14 @@
 ---
-import { getCollection } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
 
 import ProjectCard from '../cards/ProjectCard.astro';
 
 interface Props {
-  zoneId: string;
+  projects: CollectionEntry<'projects'>[];
   zoneName: string;
 }
 
-const { zoneId, zoneName } = Astro.props;
-
-const projects = (
-  await getCollection(
-    'projects',
-    ({ data }) =>
-      data.location.zone === zoneId &&
-      data.commercial.available &&
-      Boolean(data.card),
-  )
-).sort((a, b) => {
-  const orderA = a.data.home?.order ?? Number.MAX_SAFE_INTEGER;
-
-  const orderB = b.data.home?.order ?? Number.MAX_SAFE_INTEGER;
-
-  return orderA - orderB || a.data.name.localeCompare(b.data.name, 'es');
-});
+const { projects, zoneName } = Astro.props;
 ---
 
 {
